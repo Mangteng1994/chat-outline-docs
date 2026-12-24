@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐私政策 / Privacy Policy — Chat Outline + Prompt Library</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f7f5;
+      --tx: #1f1f1e;
+      --tx2: #575652;
+      --bd: #e5e5e2;
+      --ac: #185fa5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181817;
+        --bg2: #222220;
+        --tx: #ececea;
+        --tx2: #a8a69e;
+        --bd: #333330;
+        --ac: #7bb4ec;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 64px;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--bd);
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .meta {
+      color: var(--tx2);
+      font-size: 13px;
+    }
+    .nav {
+      margin-top: 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .nav a {
+      color: var(--ac);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg2);
+    }
+    .nav a:hover { text-decoration: underline; }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 20px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--bd);
+    }
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+    }
+    p { margin: 8px 0; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--bd);
+      color: var(--tx2);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>隐私政策 / Privacy Policy</h1>
+      <div class="meta">对话大纲 + 提示词库（Chat Outline + Prompt Library） · 最后更新 / Last Updated: 2026-12-24</div>
+      <nav class="nav">
+        <a href="#zh">中文说明</a>
+        <a href="#en">English Version</a>
+      </nav>
+    </header>
+
+    <section id="zh">
+      <h2>中文说明</h2>
+      <p><strong>对话大纲 + 提示词库</strong>（以下简称“本扩展”）高度重视您的隐私。本扩展采用<strong>纯本地优先（Local-First）</strong>架构，开发者不运营任何用于收集、存储或中转用户数据的服务器。</p>
+
+      <h3>1. 我们处理哪些数据？</h3>
+      <ul>
+        <li><strong>页面对话结构（本地解析）</strong>：当您访问支持的 AI 网页版（Claude、ChatGPT、DeepSeek、Gemini、Kimi、豆包）时，本扩展在您的浏览器本地读取页面 DOM 结构以生成目录、定位跳转及在输入框中插入您选择的提示词。为提升长对话重新打开时的加载速度，本扩展仅在浏览器本地缓存最近 30 个会话的轻量目录摘要（提问标题与多级小标题）。除非您主动点击“收藏”，否则不会持久保存完整回答正文与图片。</li>
+        <li><strong>本地保存的数据（<code>chrome.storage.local</code> 与浏览器 <code>IndexedDB</code>）</strong>：
+          <ul>
+            <li>您自行创建的提示词（含创建时间与本地使用次数）、变量记忆、面板偏好设置；</li>
+            <li>您在对话中标记的星标、隐藏项、自定义提问名称及轻量目录缓存；</li>
+            <li>您主动点击“收藏”保存的问答摘录、主题分类、备注及压缩后的离线配图；</li>
+            <li>如您开启网盘同步，您的 WebDAV 地址、账号与应用密码仅保存在您当前浏览器的本地存储中。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2. 数据是否会上传到外部服务器？</h3>
+      <ul>
+        <li><strong>绝不上传至开发者服务器</strong>：本扩展不含任何广告、第三方统计 SDK 或遥测上报代码。</li>
+        <li><strong>仅在您主动配置 WebDAV 同步时传输</strong>：如果您在设置页填写了自己的 WebDAV 网盘（如坚果云）并点击授权，本扩展只会将您勾选的数据（提示词、星标隐藏、收藏夹与配图）通过 <strong>HTTPS</strong> 直接同步到您自己指定的网盘目录（<code>chat-outline/</code>）。</li>
+        <li><strong>外链图片按需授权</strong>：当您主动点击“授权读取外链图片”以生成分享长图时，扩展仅会向您授权的图片源发起读取请求并将图片缓存在您本机的 <code>IndexedDB</code> 中。</li>
+      </ul>
+
+      <h3>3. 权限使用说明</h3>
+      <ul>
+        <li><code>storage</code>：用于在您的浏览器本地保存设置、提示词、目录缓存、标记与收藏夹。</li>
+        <li><code>optional_host_permissions</code>（<code>https://*/*</code>）：<strong>安装时不申请任何宽泛网站访问权限</strong>。仅在您主动配置自己的 WebDAV 网盘地址、或主动点击授权读取特定外链图片时，才按需向浏览器申请对应单一域名的访问权限。</li>
+      </ul>
+
+      <h3>4. 您对数据的控制权</h3>
+      <ul>
+        <li>您可以随时在扩展内导出备份、清空或删除单条提示词/收藏（删除收藏时会同步清理未被引用的本地与网盘配图）。</li>
+        <li>卸载本扩展即可清除浏览器中保存的全部本地数据。</li>
+      </ul>
+    </section>
+
+    <section id="en">
+      <h2>English Version</h2>
+      <p><strong>Chat Outline + Prompt Library</strong> ("the Extension") is built with a <strong>Local-First</strong> architecture. The developer does not operate any backend server that collects, stores, or relays your data.</p>
+
+      <h3>1. Data We Process</h3>
+      <ul>
+        <li><strong>Conversation DOM (Local Processing)</strong>: On supported AI web pages (Claude, ChatGPT, DeepSeek, Gemini, Kimi, Doubao), the Extension reads the page DOM locally to build the outline, scroll to headings, and insert your selected prompts. To speed up reopening long conversations, the Extension caches lightweight outline summaries (question titles and heading labels) for up to 30 recent conversations locally in your browser. Full answer bodies and images are never persisted unless you explicitly click the Bookmark/Collect action.</li>
+        <li><strong>Local Storage (<code>chrome.storage.local</code> &amp; <code>IndexedDB</code>)</strong>:
+          <ul>
+            <li>Your custom prompts (including creation time and local usage count), variable memory, and UI preferences;</li>
+            <li>Your per-conversation stars, hidden items, custom question titles, and lightweight outline cache;</li>
+            <li>Snippets, categories, notes, and compressed offline images that you explicitly collect;</li>
+            <li>Optional WebDAV sync configuration (URL, username, and app password), stored solely in your local browser storage.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>2. Data Transmission &amp; Third Parties</h3>
+      <ul>
+        <li><strong>No Developer Servers &amp; No Tracking</strong>: The Extension contains no analytics, telemetry, ads, or third-party tracking scripts.</li>
+        <li><strong>User-Configured WebDAV Sync Only</strong>: If you explicitly configure and authorize your own WebDAV server, selected data is transmitted directly over <strong>HTTPS</strong> between your browser and your own WebDAV storage (<code>chat-outline/</code>).</li>
+        <li><strong>On-Demand External Image Access</strong>: If you explicitly click to authorize external image domains while generating a shareable PNG card, the Extension fetches only those images to cache them locally in your browser's <code>IndexedDB</code>.</li>
+      </ul>
+
+      <h3>3. Permissions</h3>
+      <ul>
+        <li><code>storage</code>: Stores your settings, prompts, outline cache, marks, and collections locally.</li>
+        <li><code>optional_host_permissions</code> (<code>https://*/*</code>): <strong>No broad host permissions are requested on install.</strong> Exact origin permissions are requested only upon your explicit user gesture when configuring a WebDAV server or authorizing external images for PNG export.</li>
+      </ul>
+
+      <h3>4. Data Deletion</h3>
+      <ul>
+        <li>You may export, edit, or delete your data at any time inside the Extension (deleting a collection also removes unreferenced local and WebDAV assets). Uninstalling the Extension removes all local data.</li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 Chat Outline + Prompt Library. All Rights Reserved.
+    </footer>
+  </main>
+</body>
+</html>
